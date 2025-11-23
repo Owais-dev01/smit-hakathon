@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SmitGram — Minimal Instagram-like UI</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
+    <!-- Topbar -->
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <div class="logo">SmitGram</div>
+            <div class="search"><input id="search" placeholder="Search" aria-label="Search"></div>
+            <div class="actions">
+                <button id="themeToggle" class="icon-btn" title="Toggle theme">🌙</button>
+                <label class="upload-btn">
+                    <input id="fileInput" type="file" accept="image/*,video/*" multiple>
+                    ➕ Upload
+                </label>
+                <button id="logoutBtn" class="icon-btn" title="Logout" style="display:none;">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- AUTH SCREEN (initial) -->
+    <div id="authScreen" class="container" style="min-height:70vh;display:flex;align-items:center;justify-content:center;">
+        <div style="max-width:420px;width:100%;">
+            <div class="auth-card p-4">
+                <h3 style="margin-top:0">Welcome to SmitGram</h3>
+
+                <div id="authTabs" style="display:flex;gap:8px;margin-bottom:8px;">
+                    <button id="showLoginTab" class="btn btn-sm btn-outline-secondary">Login</button>
+                    <button id="showSignupTab" class="btn btn-sm btn-outline-secondary">Sign up</button>
+                </div>
+
+                <div id="loginBox" class="auth-panel">
+                    <input id="loginEmail" class="form-control mb-2" placeholder="Email" />
+                    <input id="loginPassword" class="form-control mb-2" placeholder="Password" type="password" />
+                    <div id="loginMsg" class="small muted" style="min-height:18px;margin-bottom:8px"></div>
+                    <button id="loginBtn" class="btn btn-primary w-100">Login</button>
+                </div>
+
+                <div id="signupBox" class="auth-panel" style="display:none;">
+                    <input id="signupName" class="form-control mb-2" placeholder="Full name" />
+                    <input id="signupEmail" class="form-control mb-2" placeholder="Email" />
+                    <input id="signupPassword" class="form-control mb-2" placeholder="Password" type="password" />
+                    <div id="signupMsg" class="small muted" style="min-height:18px;margin-bottom:8px"></div>
+                    <button id="signupBtn" class="btn btn-success w-100">Create account</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- APP MAIN (hidden until auth) -->
+    <main id="appMain" class="container" style="display:none;">
+        <section class="stories" aria-label="Stories">
+            <div id="storiesList" class="stories-list"></div>
+        </section>
+
+        <section class="composer">
+            <div class="composer-inner">
+                <textarea id="postText" placeholder="Write a caption..."></textarea>
+                <div id="dropZone" class="drop-zone muted">Drag & drop images or videos here, or click Add media</div>
+                <div class="composer-actions">
+                    <label class="small-upload">
+                        <input id="composerFile" type="file" accept="image/*,video/*" multiple>
+                        Add media
+                    </label>
+                    <button id="postBtn" class="primary">Post</button>
+                </div>
+                <div id="previewList" class="preview-list" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section id="posts" class="posts-grid" aria-live="polite"></section>
+    </main>
+
+    <!-- Modal -->
+    <div id="modal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content" role="dialog" aria-modal="true">
+            <button id="closeModal" class="close">✕</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Snackbar for undo actions -->
+    <div id="snackbar" class="snackbar" aria-live="polite" style="display:none;">
+      <div id="snackbarText"></div>
+      <button id="snackbarUndo" class="btn btn-sm btn-outline-light">Undo</button>
+    </div>
+
+    <script src="./assets/app.js"></script>
+</body>
+</html>
